@@ -325,3 +325,26 @@ body.edit-mode [data-edit]:focus{outline-style:solid;background:#fff}
 .call-box h2{font-size:24px;margin-bottom:8px}
 .call-box .big-tel{margin-left:0}
 .call-box p{margin-bottom:12px;color:var(--ink2)}
+/* 홍서진 기준 재작업 2026-12-15: 기존 대표 카피를 글자로 */
+br.pc{display:inline}
+@media (max-width:720px){br.pc{display:none}}
+.hero-slogan{font-size:17px;font-weight:700;color:var(--accent);margin:14px 0 0}
+.greet-lead{font-size:16px;font-weight:700;color:var(--accent);margin:14px 0 0}
+.hero h1 .h1-copy{display:block;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.2;color:var(--ink)}
+.hero h1 .h1-name{display:block;font-size:21px;font-weight:600;color:var(--ink2);margin-top:12px;letter-spacing:-.01em}
+.hero-copy{font-size:18px;font-weight:600;color:var(--ink);margin:18px 0 8px;line-height:1.65}
+@media (max-width:980px){.hero h1 .h1-copy{font-size:32px}.hero h1 .h1-name{font-size:18px}.hero-copy{font-size:16.5px}}
+.greet h2{font-size:26px;line-height:1.45}
+.greet p{color:var(--ink2);line-height:1.8}
+.chips{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid var(--line);background:#fff;padding:5px 12px;font-size:14.5px;font-weight:600;color:var(--ink);border-radius:4px}
+.principles{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.principles li{padding:24px 24px 6px 0;border-right:1px solid var(--line2)}
+.principles li+li{padding-left:24px}
+.principles li:last-child{border-right:0}
+.principles .n{font-size:14px;font-weight:700;color:var(--accent)}
+.principles h3{font-size:19px;margin:6px 0 10px}
+.principles p{color:var(--ink2);margin:0;line-height:1.75}
+@media (max-width:860px){.principles{grid-template-columns:1fr}.principles li,.principles li+li{padding:20px 0;border-right:0;border-bottom:1px solid var(--line2)}}
+.closing{font-size:15.5px;color:var(--ink2);margin:10px 0 0}
+.ft-motto{grid-column:1/-1;margin:0 0 4px;font-size:15px;font-weight:600;color:var(--ink)}
