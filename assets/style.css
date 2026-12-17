@@ -325,7 +325,7 @@ body.edit-mode [data-edit]:focus{outline-style:solid;background:#fff}
 .call-box h2{font-size:24px;margin-bottom:8px}
 .call-box .big-tel{margin-left:0}
 .call-box p{margin-bottom:12px;color:var(--ink2)}
-/* 홍서진 기준 재작업 2026-12-15: 기존 대표 카피를 글자로 */
+/* 문구 기준 재작업 2026-12-15: 기존 대표 카피를 글자로 */
 br.pc{display:inline}
 @media (max-width:720px){br.pc{display:none}}
 .hero-slogan{font-size:17px;font-weight:700;color:var(--accent);margin:14px 0 0}
