@@ -449,3 +449,14 @@ br.pc{display:inline}
   .methods-ph .cf figcaption{font-size:12px}
 }
 @media (max-width:374px){.methods-ph div{grid-template-columns:96px minmax(0,1fr);column-gap:12px}.methods-ph .cf figcaption{font-size:11px}}
+/* 12-21 의료진 쪽 진료하는 곳 사진 */
+.dr-places{margin-top:22px;max-width:620px}
+.dr-places-h{font-size:14px;font-weight:800;color:var(--ink);margin:0 0 10px}
+.dr-places-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dr-places figure{margin:0}
+.dr-places img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);border:0;display:block}
+.dr-places figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.dr-big img.dr-places-skip{width:auto}
+.dr-big .dr-places img{width:100%}
+.dr > .dr-places{grid-column:2;margin-top:0}
+@media (max-width:860px){.dr > .dr-places{grid-column:1/-1;max-width:none;margin-top:6px}.dr .dr-places img,.dr-big .dr-places img{width:100%}}
