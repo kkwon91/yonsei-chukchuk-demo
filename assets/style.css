@@ -389,3 +389,29 @@ br.pc{display:inline}
 }
 @media (max-width:359px){.tr-row{grid-template-columns:1fr}}
 @media (max-width:359px){.greet h2{font-size:21px}}
+/* 12-21 진료 쪽 구간별 사진 — 첫머리 오른쪽 사진, 무엇인가 옆 사진, 필요한 경우 사진 카드, 치료 과정 단계 사진 */
+.tx-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:48px;align-items:start;padding-bottom:40px}
+.tx-head .ph-head{padding-bottom:0}
+.tx-hero{margin:22px 0 0}
+.tx-hero img,.tx-what .ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);border:0}
+.tx-hero figcaption,.gen-note{font-size:13.5px;color:var(--muted);margin-top:8px}
+.tx-what{align-items:center}
+.when-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+.when-cards li{margin:0}
+.when-cards img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.when-cards p{margin:10px 0 0;padding-top:10px;border-top:2px solid var(--ink);font-size:16px;font-weight:600;line-height:1.55;color:var(--ink)}
+.gen-note{margin-top:14px}
+.steps-ph figure{margin:0 0 12px}
+.steps-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.steps-ph figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+.steps-ph li{border-top:0;padding-top:0}
+.steps-ph .n{border-top:2px solid var(--ink);padding-top:10px}
+@media (max-width:980px){
+  .tx-head{grid-template-columns:1fr;gap:0;padding-bottom:28px}
+  .tx-hero{margin-top:6px}
+  .when-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+}
+@media (max-width:420px){.when-cards p{font-size:15px}}
+@media (min-width:981px){.when-cards.n5{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 16px}}
+.gen-note.gn-top{margin:-6px 0 14px}
+@media (max-width:980px){.when-cards.n5 li:last-child{grid-column:1/-1}.when-cards.n5 li:last-child img{aspect-ratio:16/9}}
