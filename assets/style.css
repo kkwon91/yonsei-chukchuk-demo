@@ -415,3 +415,37 @@ br.pc{display:inline}
 @media (min-width:981px){.when-cards.n5{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 16px}}
 .gen-note.gn-top{margin:-6px 0 14px}
 @media (max-width:980px){.when-cards.n5 li:last-child{grid-column:1/-1}.when-cards.n5 li:last-child img{aspect-ratio:16/9}}
+/* 12-21 진료 안내·센터 사진 + 사진과 글 높이 맞춤 */
+.tx-what{align-items:start}
+.tx-what .ph{margin-top:0}
+.cf{margin:0 0 12px}
+.cf img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);display:block}
+.cf figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.tr-ph{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 20px}
+.tr-ph a{padding:0 0 14px}
+.tr-ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);display:block;margin-bottom:12px}
+.tr-ph a:hover .tr-name{text-decoration:underline}
+.grp-ph h3{margin-top:2px}
+.methods-ph{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
+.methods-ph div{padding:0 0 14px;display:flex;flex-direction:column}
+@media (max-width:980px){.tr-ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.methods-ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}}
+@media (max-width:420px){.methods-ph{grid-template-columns:1fr}.tr-ph .tr-name{font-size:16.5px}}
+@media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:374px){
+  .steps-ph{grid-template-columns:1fr;gap:16px}
+  .steps-ph li{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;align-items:start}
+  .steps-ph figure{grid-row:1/span 3;margin:0}
+  .steps-ph .n{padding-top:0;border-top:0}
+}
+@media (max-width:374px){
+  .tr-ph{grid-template-columns:1fr;gap:0}
+  .tr-ph a{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line2)}
+  .tr-ph img{margin:0}
+}
+@media (max-width:860px){
+  .methods-ph{grid-template-columns:1fr;gap:0}
+  .methods-ph div{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line2)}
+  .methods-ph .cf{grid-row:1/span 2;margin:0}
+  .methods-ph .cf figcaption{font-size:12px}
+}
+@media (max-width:374px){.methods-ph div{grid-template-columns:96px minmax(0,1fr);column-gap:12px}.methods-ph .cf figcaption{font-size:11px}}
