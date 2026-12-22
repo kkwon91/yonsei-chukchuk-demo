@@ -62,12 +62,12 @@
           '<label class="wide">제목<input name="title" maxlength="40" value="' + esc(b.title) + '" placeholder="' + ph + '"></label><label class="wide">설명<textarea name="text" rows="3" maxlength="160">' + esc(b.text) + '</textarea></label>' +
           '<label class="wide">누르면 갈 주소<input name="link" value="' + esc(b.link) + '" placeholder="https:// 로 시작하는 주소(없으면 비워 두세요)"></label>' +
           '<label>시작일<input type="date" name="from" value="' + esc(b.from || '') + '"></label><label>끝일<input type="date" name="to" value="' + esc(b.to || '') + '"></label>' +
-          '<label class="wide ck"><input type="checkbox" name="on"' + (b.on ? ' checked' : '') + '> 사이트에 보이기</label><p class="bad wide" data-bn-err></p><button class="btn btn-p btn-sm">배너 저장</button></form>';
+          '<label class="wide ck"><input type="checkbox" name="on"' + (b.on ? ' checked' : '') + '> 사이트에 보이기</label>' + (k === 'study' ? '<label class="wide ck"><input type="checkbox" name="pop"' + (b.pop !== false ? ' checked' : '') + '> 홈에 들어올 때 팝업으로도 띄우기</label>' : '') + '<p class="bad wide" data-bn-err></p><button class="btn btn-p btn-sm">배너 저장</button></form>';
       }
       return head('배너', '홈페이지에 띄울 안내를 켜고 끕니다. 끝일이 지나면 저절로 내려갑니다. 저장할 때 의료광고 금칙어를 함께 봅니다.') +
-        form('study', '임상연구 배너', '홈 · 무릎 진료 · 재생치료센터', { on: true, title: SEED.study.title, text: SEED.study.text, link: SEED.study.link }, '') +
+        form('study', '임상연구 배너', '홈 팝업 · 홈·무릎 진료·재생치료센터 큰 배너 · 나머지 쪽 맨 위 띠', { on: true, title: SEED.study.title, text: SEED.study.text, link: SEED.study.link }, '') +
         form('event', '원내 소식 배너', '홈', { on: false, title: '', text: '', link: '' }, '예: 설 연휴 진료 안내') +
-        '<p class="hint">대상·인원·부작용 안내는 연구 자료와 같아야 해서 여기서 바꾸지 않습니다. <a href="/yonsei-chukchuk-demo/" target="_blank">사이트에서 보기</a></p>';
+        '<p class="hint">대상·인원·부작용은 연구 자료와 같아야 해서 여기서 바꾸지 않습니다. <a href="/yonsei-chukchuk-demo/" target="_blank">사이트에서 보기</a></p>';
     },
     doctors: function (s) {
       var d = Object.assign({}, SEED.doctor), o = s.overrides || {};
@@ -200,7 +200,7 @@
     if (k === 'banner') view.querySelectorAll('[data-bnf]').forEach(function (f) {
       f.onsubmit = function (e) {
         e.preventDefault(); var d = Object.fromEntries(new FormData(f)), err = f.querySelector('[data-bn-err]'), hits = check(d.title + ' ' + d.text);
-        d.on = !!f.elements.on.checked;
+        d.on = !!f.elements.on.checked; if (f.elements.pop) d.pop = !!f.elements.pop.checked;
         if (d.on && !d.title) { err.textContent = '제목을 적어 주세요.'; return; }
         if (d.link && !/^(https?:\/\/|\/(?!\/))/.test(d.link)) { err.textContent = '주소는 https:// 로 시작해야 합니다.'; return; }
         if (d.from && d.to && d.from > d.to) { err.textContent = '끝일이 시작일보다 빠릅니다.'; return; }

@@ -58,13 +58,26 @@
   document.querySelectorAll('[data-banner]').forEach(function (el) {
     var b = bns[el.dataset.banner]; if (!b) return;
     var q = function (k) { return el.querySelector('[data-bn="' + k + '"]'); };
-    if (b.title) q('title').textContent = b.title;
-    if (b.text != null) q('text').textContent = b.text;
+    if (b.title && q('title') && b.title !== q('title').textContent.replace(/(염)(임상)/, '$1 $2')) q('title').textContent = b.title;
+    if (b.text != null && q('text')) q('text').textContent = b.text;
     var ok = /^(https?:\/\/|\/(?!\/))/.test(b.link || '');
-    if (ok) q('link').setAttribute('href', b.link);
+    var a = q('link') || (el.dataset.bn === 'link' ? el : null);
+    if (ok && a && b.link !== '/research/knee/') a.setAttribute('href', b.link);
     var row = el.querySelector('[data-bn-link]'); if (row) row.hidden = !ok;
     el.hidden = !(b.on && b.title && (!b.from || b.from <= today) && (!b.to || b.to >= today));
   });
+  // 홈 팝업: '오늘 하루 보지 않기'는 날짜로, '닫기'는 이 창을 쓰는 동안만 기억. 촬영·시험에서는 ?popup=1 일 때만
+  var pop = document.getElementById('study-pop'), HK = 'yonsei.pop.hide';
+  if (pop && pop.showModal) {
+    var pb = bns.study || {}, seen = false, now = new Date(), day = now.getFullYear() + '-' + (now.getMonth() + 1) + '-' + now.getDate();
+    try { seen = localStorage.getItem(HK) === day || sessionStorage.getItem(HK) === '1'; } catch (e) {}
+    var shut = function () { try { sessionStorage.setItem(HK, '1'); } catch (e) {} pop.close(); };
+    pop.querySelector('[data-pop-close]').onclick = shut;
+    pop.querySelector('[data-pop-today]').onclick = function () { try { localStorage.setItem(HK, day); } catch (e) {} shut(); };
+    pop.addEventListener('cancel', function () { try { sessionStorage.setItem(HK, '1'); } catch (e) {} });
+    pop.addEventListener('click', function (e) { if (e.target === pop) shut(); });
+    if (!pop.hidden && pb.pop !== false && !seen && !EDIT && (!SHOT || qs.get('popup') === '1')) { pop.showModal(); pop.focus({ preventScroll: true }); }
+  }
   if (S.fees) {
     if (S.fees.date) document.querySelectorAll('[data-fee-date]').forEach(function (el) { el.textContent = S.fees.date + ' (관리자 데모 값)'; });
     document.querySelectorAll('[data-fee]').forEach(function (el) { var v = (S.fees.items || {})[el.dataset.fee]; if (v) el.textContent = v; });
