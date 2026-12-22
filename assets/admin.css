@@ -71,3 +71,13 @@
 @media (max-width:860px){.plist{columns:1}}
 .funnel.demo i{background:#8A939E}
 .kpis span{word-break:keep-all}
+/* 12-22 모니터 */
+.mon-k{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mon-k em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:4px}
+.mon-k .nm b{font-size:22px;color:var(--muted)}
+.dl{font-weight:700;font-size:13px}
+.dl.up{color:var(--accent)}
+.dl.dn{color:#B4232A}
+.nmc{color:var(--muted)}
+.mon-t td:not(:first-child),.mon-t th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:700px){.mon-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
