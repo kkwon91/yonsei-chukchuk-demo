@@ -53,6 +53,18 @@
     });
     document.querySelectorAll('[data-closure-empty]').forEach(function (el) { el.hidden = true; });
   }
+  // 배너(관리자 '배너'에서 켜고 끄기·기간·문구)
+  var bns = S.banners || {};
+  document.querySelectorAll('[data-banner]').forEach(function (el) {
+    var b = bns[el.dataset.banner]; if (!b) return;
+    var q = function (k) { return el.querySelector('[data-bn="' + k + '"]'); };
+    if (b.title) q('title').textContent = b.title;
+    if (b.text != null) q('text').textContent = b.text;
+    var ok = /^(https?:\/\/|\/(?!\/))/.test(b.link || '');
+    if (ok) q('link').setAttribute('href', b.link);
+    var row = el.querySelector('[data-bn-link]'); if (row) row.hidden = !ok;
+    el.hidden = !(b.on && b.title && (!b.from || b.from <= today) && (!b.to || b.to >= today));
+  });
   if (S.fees) {
     if (S.fees.date) document.querySelectorAll('[data-fee-date]').forEach(function (el) { el.textContent = S.fees.date + ' (관리자 데모 값)'; });
     document.querySelectorAll('[data-fee]').forEach(function (el) { var v = (S.fees.items || {})[el.dataset.fee]; if (v) el.textContent = v; });

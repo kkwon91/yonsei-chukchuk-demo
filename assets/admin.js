@@ -54,6 +54,21 @@
         '<button class="btn btn-p btn-sm">공지 올리기</button> <button type="button" class="btn btn-o btn-sm" id="fc-del">공지 내리기</button></form>' +
         '<p class="hint">올린 공지는 끝일이 지나면 사이트에서 저절로 내려갑니다. <a href="/yonsei-chukchuk-demo/" target="_blank">사이트에서 보기</a></p>';
     },
+    banner: function (s) {
+      var bs = s.banners || {}, today = new Date().toISOString().slice(0, 10);
+      function form(k, name, where, def, ph) {
+        var b = bs[k] || def, live = b.on && b.title && (!b.from || b.from <= today) && (!b.to || b.to >= today);
+        return '<h2>' + name + ' <span class="st' + (live ? ' ok">보이는 중' : '">꺼짐') + '</span></h2><p class="hint">나오는 곳: ' + where + '</p><form class="fm" data-bnf="' + k + '">' +
+          '<label class="wide">제목<input name="title" maxlength="40" value="' + esc(b.title) + '" placeholder="' + ph + '"></label><label class="wide">설명<textarea name="text" rows="3" maxlength="160">' + esc(b.text) + '</textarea></label>' +
+          '<label class="wide">누르면 갈 주소<input name="link" value="' + esc(b.link) + '" placeholder="https:// 로 시작하는 주소(없으면 비워 두세요)"></label>' +
+          '<label>시작일<input type="date" name="from" value="' + esc(b.from || '') + '"></label><label>끝일<input type="date" name="to" value="' + esc(b.to || '') + '"></label>' +
+          '<label class="wide ck"><input type="checkbox" name="on"' + (b.on ? ' checked' : '') + '> 사이트에 보이기</label><p class="bad wide" data-bn-err></p><button class="btn btn-p btn-sm">배너 저장</button></form>';
+      }
+      return head('배너', '홈페이지에 띄울 안내를 켜고 끕니다. 끝일이 지나면 저절로 내려갑니다. 저장할 때 의료광고 금칙어를 함께 봅니다.') +
+        form('study', '임상연구 배너', '홈 · 무릎 진료 · 재생치료센터', { on: true, title: SEED.study.title, text: SEED.study.text, link: SEED.study.link }, '') +
+        form('event', '원내 소식 배너', '홈', { on: false, title: '', text: '', link: '' }, '예: 설 연휴 진료 안내') +
+        '<p class="hint">대상·인원·부작용 안내는 연구 자료와 같아야 해서 여기서 바꾸지 않습니다. <a href="/yonsei-chukchuk-demo/" target="_blank">사이트에서 보기</a></p>';
+    },
     doctors: function (s) {
       var d = Object.assign({}, SEED.doctor), o = s.overrides || {};
       ['name', 'role', 'spec', 'main'].forEach(function (k) { if (o['doctor|' + k] != null) d[k] = o['doctor|' + k].replace(/<[^>]+>/g, ''); });
@@ -182,6 +197,17 @@
       $('#fc').onsubmit = function (e) { e.preventDefault(); var c = Object.fromEntries(new FormData(e.target)); if (!c.text) return; s.closure = c; log(s, '임시 휴진 공지 올림 — ' + c.text); save(s); route(); };
       $('#fc-del').onclick = function () { delete s.closure; log(s, '임시 휴진 공지 내림'); save(s); route(); };
     }
+    if (k === 'banner') view.querySelectorAll('[data-bnf]').forEach(function (f) {
+      f.onsubmit = function (e) {
+        e.preventDefault(); var d = Object.fromEntries(new FormData(f)), err = f.querySelector('[data-bn-err]'), hits = check(d.title + ' ' + d.text);
+        d.on = !!f.elements.on.checked;
+        if (d.on && !d.title) { err.textContent = '제목을 적어 주세요.'; return; }
+        if (d.link && !/^(https?:\/\/|\/(?!\/))/.test(d.link)) { err.textContent = '주소는 https:// 로 시작해야 합니다.'; return; }
+        if (d.from && d.to && d.from > d.to) { err.textContent = '끝일이 시작일보다 빠릅니다.'; return; }
+        if (hits.length) { err.textContent = hits.map(function (h) { return h.m + ' — ' + h.hint; }).join(' / '); return; }
+        s.banners = s.banners || {}; s.banners[f.dataset.bnf] = d; log(s, '배너 저장(' + (d.on ? '보이기' : '끄기') + ') — ' + (d.title || '원내 소식')); save(s); route();
+      };
+    });
     if (k === 'doctors') $('#fd').onsubmit = function (e) {
       e.preventDefault(); var d = Object.fromEntries(new FormData(e.target)); s.overrides = s.overrides || {};
       ['name', 'role', 'spec', 'main'].forEach(function (f) { s.overrides['doctor|' + f] = esc(d[f]); });

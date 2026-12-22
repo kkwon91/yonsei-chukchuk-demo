@@ -460,3 +460,36 @@ br.pc{display:inline}
 .dr-big .dr-places img{width:100%}
 .dr > .dr-places{grid-column:2;margin-top:0}
 @media (max-width:860px){.dr > .dr-places{grid-column:1/-1;max-width:none;margin-top:6px}.dr .dr-places img,.dr-big .dr-places img{width:100%}}
+
+/* 12-22 배너(임상연구·원내 소식) */
+.bn{padding:44px 0;border-bottom:1px solid var(--line2)}
+.bn[hidden]{display:none}
+.bn-in{display:grid;grid-template-columns:300px minmax(0,1fr);gap:44px;align-items:center}
+.bn-ph{margin:0}
+.bn-ph img{width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 30%;border-radius:var(--r);display:block}
+.bn-ph figcaption{margin-top:8px;font-size:14px;color:var(--ink2)}
+.bn-tag{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--accent)}
+.bn h2{font-size:27px;font-weight:800;letter-spacing:-.015em;line-height:1.35;margin:0 0 10px}
+.bn-txt>p{max-width:42em}
+.bn-facts{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bn-facts>div{flex:1 1 0;padding:12px 16px;border-left:1px solid var(--line2)}
+.bn-facts>div:first-child{border-left:0;padding-left:0}
+.bn-facts dt{font-size:14px;color:var(--ink2)}
+.bn-facts dd{margin:2px 0 0;font-size:17px;font-weight:700;white-space:nowrap}
+.bn-btns{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.bn-btns[hidden]{display:none}
+.bn-note{margin:14px 0 0;font-size:14px;color:var(--ink2);line-height:1.6}
+@media (max-width:860px){
+  .bn{padding:32px 0}
+  .bn-in{grid-template-columns:1fr;gap:18px}
+  .bn-ph img{aspect-ratio:3/2;object-position:50% 22%}
+  .bn h2{font-size:22px}
+}
+@media (max-width:560px){
+  .bn-facts{display:block}
+  .bn-facts>div,.bn-facts>div:first-child{display:flex;gap:12px;padding:9px 0;border-left:0;border-top:1px solid var(--line2)}
+  .bn-facts>div:first-child{border-top:0}
+  .bn-facts dt{flex:0 0 72px;font-size:15px}
+  .bn-facts dd{margin:0;font-size:16px}
+  .bn-btns .btn{flex:1 1 100%}
+}
