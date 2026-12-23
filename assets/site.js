@@ -56,7 +56,7 @@
   // 배너(관리자 '배너'에서 켜고 끄기·기간·문구)
   var bns = S.banners || {};
   document.querySelectorAll('[data-banner]').forEach(function (el) {
-    var b = bns[el.dataset.banner]; if (!b) return;
+    var b = bns[el.dataset.banner]; if (!b) { if (el.dataset.to && el.dataset.to < today) el.hidden = true; return; }
     var q = function (k) { return el.querySelector('[data-bn="' + k + '"]'); };
     if (b.title && q('title') && b.title !== q('title').textContent.replace(/(염)(임상)/, '$1 $2')) q('title').textContent = b.title;
     if (b.text != null && q('text')) q('text').textContent = b.text;

@@ -66,7 +66,7 @@
       }
       return head('배너', '홈페이지에 띄울 안내를 켜고 끕니다. 끝일이 지나면 저절로 내려갑니다. 저장할 때 의료광고 금칙어를 함께 봅니다.') +
         form('study', '임상연구 배너', '홈 팝업 · 홈·무릎 진료·재생치료센터 큰 배너 · 나머지 쪽 맨 위 띠', { on: true, title: SEED.study.title, text: SEED.study.text, link: SEED.study.link }, '') +
-        form('event', '원내 소식 배너', '홈', { on: false, title: '', text: '', link: '' }, '예: 설 연휴 진료 안내') +
+        form('event', '원내 소식 배너', '홈', { on: true, title: SEED.event.title, text: SEED.event.text, link: '', to: SEED.event.to }, '예: 설 연휴 진료 안내') +
         '<p class="hint">대상·인원·부작용은 연구 자료와 같아야 해서 여기서 바꾸지 않습니다. <a href="/yonsei-chukchuk-demo/" target="_blank">사이트에서 보기</a></p>';
     },
     doctors: function (s) {
@@ -101,7 +101,7 @@
       var f = s.fees || { items: {} };
       return head('비급여 표', '기준 날짜를 적어야 게시됩니다. 금액은 병원 비급여 진료비용 표 원본 그대로 적어 주세요(범위면 "40,000 ~ 120,000").') +
         '<form id="ff" class="fm"><label>기준 날짜<input type="date" name="date" value="' + esc(f.date || '') + '"></label>' +
-        SEED.fees.map(function (g) { return '<h2>' + esc(g.group) + '</h2>' + g.items.map(function (i) { return '<label>' + esc(i) + '<input name="' + esc(i) + '" value="' + esc((f.items || {})[i] || '') + '" placeholder="금액(원)" maxlength="30"></label>'; }).join(''); }).join('') +
+        SEED.fees.map(function (g) { return '<h2>' + esc(g.group) + '</h2>' + g.items.map(function (i) { return '<label>' + esc(i) + '<input name="' + esc(i) + '" value="' + esc((f.items || {})[i] || (SEED.feeValues || {})[i] || '') + '" placeholder="금액(원)" maxlength="40"></label>'; }).join(''); }).join('') +
         '<button class="btn btn-p btn-sm">비급여 표 저장</button></form>';
     },
     edit: function () {

@@ -552,3 +552,24 @@ br.pc{display:inline}
 }
 .pop:focus{outline:0}
 @media (max-width:480px){.st-steps{grid-template-columns:1fr}}
+
+/* 12-23 개원 12주년 배너, 장비 사진 */
+.ev{background:#EEF3FB;border-bottom:1px solid var(--line2);padding:48px 0}
+.ev[hidden],.ev [hidden]{display:none}
+.ev-in{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:center}
+.ev figure{margin:0}
+.ev img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.ev-tag{margin:0 0 8px;font-size:18px;font-weight:700;color:var(--st)}
+.ev h2{margin:0 0 14px;font-size:clamp(32px,3.4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.ev-txt>p:not([class]){font-size:18px;line-height:1.7;margin:0}
+.eq{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 18px}
+.eq img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);margin-bottom:10px}
+.eq li>b,.eq li>span{display:block}
+.eq li>b{font-size:17px;line-height:1.4}
+.eq li>span{font-size:14px;color:var(--ink2);line-height:1.5}
+.cap-d{font-size:14px;font-weight:500;color:var(--muted);margin-left:8px}
+.fee-n{margin:-14px 0 28px}
+.st-irb{margin:0 0 6px;color:var(--ink2)}
+@media (max-width:900px){.eq{grid-template-columns:repeat(3,minmax(0,1fr))}.ev-in{grid-template-columns:260px minmax(0,1fr);gap:32px}}
+@media (max-width:360px){.fee .nw{white-space:normal}.fee th,.fee td{padding-left:6px;padding-right:6px}}
+@media (max-width:600px){.eq{grid-template-columns:1fr 1fr;gap:22px 12px}.ev{padding:32px 0}.ev-in{grid-template-columns:1fr;gap:22px}.ev figure{max-width:300px}}
