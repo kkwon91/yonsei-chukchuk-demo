@@ -573,3 +573,8 @@ br.pc{display:inline}
 @media (max-width:900px){.eq{grid-template-columns:repeat(3,minmax(0,1fr))}.ev-in{grid-template-columns:260px minmax(0,1fr);gap:32px}}
 @media (max-width:360px){.fee .nw{white-space:normal}.fee th,.fee td{padding-left:6px;padding-right:6px}}
 @media (max-width:600px){.eq{grid-template-columns:1fr 1fr;gap:22px 12px}.ev{padding:32px 0}.ev-in{grid-template-columns:1fr;gap:22px}.ev figure{max-width:300px}}
+/* 12-23 도수치료·운동치료: 병원 글 */
+.answer-more{margin:12px 0 14px;font-size:17px;color:var(--ink2)}
+.when-more{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line2)}
+.when-end{margin:28px 0 0;max-width:46em;font-size:17px;color:var(--ink2)}
+@media (max-width:860px){.when-more{grid-template-columns:minmax(0,1fr)}}
