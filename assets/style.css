@@ -578,3 +578,4 @@ br.pc{display:inline}
 .when-more{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:1px solid var(--line2)}
 .when-end{margin:28px 0 0;max-width:46em;font-size:17px;color:var(--ink2)}
 @media (max-width:860px){.when-more{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:360px){.methods-ph dd .nw{white-space:normal}}
