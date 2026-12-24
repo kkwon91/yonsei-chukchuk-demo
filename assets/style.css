@@ -579,3 +579,21 @@ br.pc{display:inline}
 .when-end{margin:28px 0 0;max-width:46em;font-size:17px;color:var(--ink2)}
 @media (max-width:860px){.when-more{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:360px){.methods-ph dd .nw{white-space:normal}}
+
+/* 12-24 통증치료센터·재생치료센터 */
+.ctr-h{font-size:18px;font-weight:800;margin:26px 0 8px}
+.ctr-steps{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.ctr-steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:11px 0;border-bottom:1px solid var(--line2);line-height:1.55}
+.ctr-steps .n{font-size:14px;font-weight:800;color:var(--accent);line-height:1.8}
+.ctr-steps b{font-size:16.5px;font-weight:700}
+.ctr-steps p{margin:2px 0 0;font-size:15.5px;color:var(--ink2)}
+.ctr-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:44px}
+.ctr-two h3{font-size:21px;margin-bottom:12px}
+.ctr-two>div>p{color:var(--ink2);font-size:17px;margin-bottom:12px}
+.ctr-jump{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line2)}
+.ctr-jump a{font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:4px;padding:4px 0}
+.ctr-links{display:flex;flex-wrap:wrap;gap:6px 24px;margin-bottom:22px}
+.tx-hero.ctr-sign img{aspect-ratio:1200/573}
+section[id]{scroll-margin-top:90px}
+@media (min-width:861px){.ctr-two{align-items:start}.ctr-two>div{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}}
+@media (max-width:860px){.tx-hero.ctr-sign{margin-top:18px}.ctr-two{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:32px}}
