@@ -67,6 +67,7 @@
       return head('배너', '홈페이지에 띄울 안내를 켜고 끕니다. 끝일이 지나면 저절로 내려갑니다. 저장할 때 의료광고 금칙어를 함께 봅니다.') +
         form('study', '임상연구 배너', '홈 팝업 · 홈·무릎 진료·재생치료센터 큰 배너 · 나머지 쪽 맨 위 띠', { on: true, title: SEED.study.title, text: SEED.study.text, link: SEED.study.link }, '') +
         form('event', '원내 소식 배너', '홈', { on: true, title: SEED.event.title, text: SEED.event.text, link: '', to: SEED.event.to }, '예: 설 연휴 진료 안내') +
+        form('immune', '면역주사 안내 배너', '홈', { on: true, title: SEED.immune.title, text: SEED.immune.text, link: '' }, '') +
         '<p class="hint">대상·인원·부작용은 연구 자료와 같아야 해서 여기서 바꾸지 않습니다. <a href="/yonsei-chukchuk-demo/" target="_blank">사이트에서 보기</a></p>';
     },
     doctors: function (s) {

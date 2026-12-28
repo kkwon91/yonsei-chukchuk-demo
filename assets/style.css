@@ -597,3 +597,19 @@ br.pc{display:inline}
 section[id]{scroll-margin-top:90px}
 @media (min-width:861px){.ctr-two{align-items:start}.ctr-two>div{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}}
 @media (max-width:860px){.tx-hero.ctr-sign{margin-top:18px}.ctr-two{grid-template-columns:minmax(0,1fr);gap:36px;margin-top:32px}}
+
+/* 12-28 면역주사 상담 안내 배너 */
+.im{background:var(--accent-d);color:#fff}
+.im-in{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:stretch}
+.im-txt{align-self:center;padding:52px 0}
+.im h2{color:#fff;font-size:clamp(34px,3.6vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.22}
+.im-sub{margin:18px 0 0;font-size:20px;line-height:1.65;color:#fff}
+.im .st-btns{margin-top:26px}
+.im .btn-w{background:#fff;color:var(--accent-d);border-color:#fff}
+.im .btn-wl{background:transparent;color:#fff;border-color:#fff}
+.im-ph{position:relative;margin:0;min-height:380px}
+.im-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.im-ph figcaption{position:absolute;left:0;bottom:0;background:#fff;color:var(--ink);font-size:14px;font-weight:600;padding:4px 10px}
+@media (max-width:860px){.im-in{grid-template-columns:minmax(0,1fr) 260px;gap:28px}.im-ph{min-height:320px}}
+@media (max-width:640px){.im-in{grid-template-columns:1fr;gap:0;padding:0}.im-ph{order:-1;min-height:0;aspect-ratio:4/3}.im-ph img{object-position:50% 12%}.im-txt{padding:26px 24px 32px}.im h2{font-size:31px}.im-sub{font-size:17px;margin-top:12px}.im .st-btns{margin-top:20px}}
+@media (max-width:360px){.im h2{font-size:28px}}
