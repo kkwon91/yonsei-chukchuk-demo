@@ -78,7 +78,7 @@
   function since(days) { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime() - (days - 1) * 864e5; }
 
   var BN = { study: ['임상연구 참가자 모집', '홈 팝업 · 큰 배너 · 한 줄 띠'], event: ['개원 12주년', '홈 배너'], immune: ['면역주사 상담 안내', '홈 배너'] };
-  function bnDef(k) { return k === 'study' ? { on: true, title: SEED.study.title, text: SEED.study.text, link: SEED.study.link } : k === 'event' ? { on: true, title: SEED.event.title, text: SEED.event.text, link: '', to: SEED.event.to } : { on: true, title: SEED.immune.title, text: SEED.immune.text, link: '/contact/' }; }
+  function bnDef(k) { return k === 'study' ? { on: true, title: SEED.study.title, text: SEED.study.text, link: SEED.study.link, to: SEED.study.to } : k === 'event' ? { on: true, title: SEED.event.title, text: SEED.event.text, link: '', to: SEED.event.to } : { on: true, title: SEED.immune.title, text: SEED.immune.text, link: '/contact/' }; }
   function bn(s, k) { return (s.banners || {})[k] || bnDef(k); }
   function order(s) { return s.bannerOrder || ['study', 'event', 'immune']; }
 

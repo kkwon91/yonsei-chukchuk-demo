@@ -613,3 +613,7 @@ section[id]{scroll-margin-top:90px}
 @media (max-width:860px){.im-in{grid-template-columns:minmax(0,1fr) 260px;gap:28px}.im-ph{min-height:320px}}
 @media (max-width:640px){.im-in{grid-template-columns:1fr;gap:0;padding:0}.im-ph{order:-1;min-height:0;aspect-ratio:4/3}.im-ph img{object-position:50% 12%}.im-txt{padding:26px 24px 32px}.im h2{font-size:31px}.im-sub{font-size:17px;margin-top:12px}.im .st-btns{margin-top:20px}}
 @media (max-width:360px){.im h2{font-size:28px}}
+
+/* 12-29 임상연구 모집 마감일 */
+.st-end{margin:12px 0 0;font-size:17px;font-weight:700}
+.pop .st-end{margin-top:10px;font-size:16px}
