@@ -95,7 +95,7 @@
         '<div class="todo3">' + [['상담 연락 대기', c.inbox, 'inbox'], ['글 승인 대기', c.ok, 'drafts'], ['검수 대기', c.bad, 'drafts']].map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b><a href="#' + x[2] + '">전체 보기</a></div>'; }).join('') + '</div>' +
         '<p class="hint">검수 대기는 의료광고에 걸릴 수 있는 말이 남아 있어 고쳐야 하는 글입니다.</p>' +
         '<h2>이용 현황 ' + LOCAL + '</h2>' + tabs('range', Object.keys(RANGE).map(function (k) { return [k]; }), UI.range) +
-        '<div class="kpis k5">' + [['방문', uniq(ev)], ['쪽 보기', n('view')], ['전화 누름', n('tel')], ['지도 누름', n('map')], ['상담 신청', n('submit')]].map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
+        '<div class="kpis k6">' + [['방문', uniq(ev)], ['쪽 보기', n('view')], ['전화 누름', n('tel')], ['네이버 예약 누름', n('book')], ['지도 누름', n('map')], ['상담 신청', n('submit')]].map(function (x) { return '<div><span>' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') + '</div>' +
         '<p class="hint">지금은 이 브라우저로 홈페이지를 본 기록만 셉니다. 운영 서버를 붙이면 모든 방문을 셉니다.</p>' +
         '<h2>상담 신청이 눌린 위치 <small>최근 7일</small></h2>' + table('num', ['위치', '누른 횟수'], Object.keys(where).sort(function (a, b) { return where[b] - where[a]; }).map(function (k) { return tr([esc(k), where[k]]); }), '아직 누른 기록이 없습니다.') +
         (SEED.pending.length ? '<h2>병원 확인이 필요한 칸</h2><ol class="plist">' + SEED.pending.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>' : '') +

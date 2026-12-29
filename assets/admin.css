@@ -111,7 +111,7 @@
 .kpis b{line-height:1.4}
 .kpis em{display:block;font-style:normal;font-size:13px;color:var(--muted)}
 .kpis .nm b{font-size:21px;color:var(--muted)}
-.k5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.k6{grid-template-columns:repeat(3,minmax(0,1fr))}
 .k4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .tabs{display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:1px solid var(--line);margin:16px 0}
 .tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px;font:inherit;font-size:15px;font-weight:600;color:var(--ink2);cursor:pointer}
@@ -154,5 +154,5 @@ form .bad:empty{display:none}
 .mv[disabled]{opacity:.35;cursor:default}
 .adm .btn-sm{white-space:nowrap}
 .dlg{padding:20px}
-@media (max-width:900px){.k5,.k4{grid-template-columns:1fr 1fr}.phs{grid-template-columns:1fr 1fr}}
+@media (max-width:900px){.k6,.k4{grid-template-columns:1fr 1fr}.phs{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.todo3{gap:8px}.todo3 div{padding:12px}.todo3 span{font-size:14px}.todo3 b{font-size:26px}}
